@@ -212,12 +212,15 @@ body::before {
     <script src="script/main.js"></script>
     <script>
         // vercel website analytics
-        (function() {
-            var analytics = document.createElement('script');
-            analytics.src = 'https://vercel.com/analytics/script.js';
-            analytics.async = true;
-            document.head.appendChild(analytics);
-        })();
+        window.va =
+            window.va ||
+            function () {
+                (window.vaq = window.vaq || []).push(arguments);
+            };
+    </script>
+
+    <!-- Loads the tracker from your own domain -->
+    <script defer src="/_vercel/insights/script.js"></script>
     </script>
 </body>
 </html>
